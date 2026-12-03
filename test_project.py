@@ -1,4 +1,5 @@
 import pytest
+import csv
 
 import config
 import main
@@ -51,3 +52,21 @@ def test_missing_file_error_is_not_hidden(tmp_path):
 
     with pytest.raises(FileNotFoundError):
         main.읽기(missing_path)
+
+
+def test_results_can_be_exported_to_csv(tmp_path):
+    output_path = tmp_path / "sleep-summary.csv"
+    rows = [make_row("23:30~05:30"), make_row("4")]
+    cleaned, _ = main.정제(rows, SLEEP_SETTINGS)
+
+    main.결과내보내기(cleaned, SLEEP_SETTINGS, output_path)
+
+    with output_path.open(encoding="utf-8-sig", newline="") as stream:
+        exported = list(csv.DictReader(stream))
+    assert exported == [{
+        "분류": "낮잠",
+        "합계": "10",
+        "건수": "2",
+        "최댓값": "6",
+        "단위": "시간",
+    }]

@@ -8,6 +8,7 @@
     이 코드는 어딘가 고장나 있습니다. 어디가 왜 고장났는지 찾는 것이
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
+import argparse
 import csv
 from datetime import datetime
 
@@ -109,7 +110,35 @@ def 분석하고_출력하기(남김, 설정):
         print("전체 평균: 분석할 행이 없습니다")
 
 
+def 결과내보내기(남김, 설정, 경로):
+    """분류별 합계, 건수, 최댓값을 CSV 파일로 저장한다."""
+    통계 = {}
+    for 날짜, 분류, 값 in 남김:
+        if 분류 not in 통계:
+            통계[분류] = {"합계": 0, "건수": 0, "최댓값": 값}
+        통계[분류]["합계"] += 값
+        통계[분류]["건수"] += 1
+        통계[분류]["최댓값"] = max(통계[분류]["최댓값"], 값)
+
+    with open(경로, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["분류", "합계", "건수", "최댓값", "단위"])
+        for 분류 in sorted(통계, key=lambda 항목: -통계[항목]["합계"]):
+            값들 = 통계[분류]
+            writer.writerow([
+                분류,
+                값들["합계"],
+                값들["건수"],
+                값들["최댓값"],
+                설정["단위"],
+            ])
+
+
 def main():
+    parser = argparse.ArgumentParser(description="기록 CSV를 분류별로 분석합니다.")
+    parser.add_argument("--export", metavar="PATH", help="분류별 결과를 CSV로 저장")
+    args = parser.parse_args()
+
     설정 = config.설정()
     print("=== %s 분석 ===" % 설정["이름"])
 
@@ -123,6 +152,9 @@ def main():
         " · ".join("%s %d" % (k, v) for k, v in 버림.items())))
 
     분석하고_출력하기(남김, 설정)
+    if args.export:
+        결과내보내기(남김, 설정, args.export)
+        print("결과 저장: %s" % args.export)
 
 
 if __name__ == "__main__":
