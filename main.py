@@ -9,6 +9,7 @@
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
 import csv
+from datetime import datetime
 
 import config
 
@@ -35,11 +36,27 @@ def 정제(행들, 설정):
             버림["수치가 비어 있음"] += 1
             continue
 
-        try:
-            값 = int(원값)
-        except ValueError:
-            버림["숫자가 아님"] += 1
-            continue
+        if 설정.get("수치형식") == "시간구간" and "~" in 원값:
+            try:
+                시작문자, 종료문자 = 원값.split("~")
+                시작 = datetime.strptime(시작문자.strip(), "%H:%M")
+                종료 = datetime.strptime(종료문자.strip(), "%H:%M")
+            except ValueError:
+                버림["숫자가 아님"] += 1
+                continue
+
+            시작분 = 시작.hour * 60 + 시작.minute
+            종료분 = 종료.hour * 60 + 종료.minute
+            if 종료분 <= 시작분:
+                종료분 += 24 * 60
+            경과분 = 종료분 - 시작분
+            값 = 경과분 // 60 if 경과분 % 60 == 0 else 경과분 / 60
+        else:
+            try:
+                값 = int(원값)
+            except ValueError:
+                버림["숫자가 아님"] += 1
+                continue
 
         if 값 < 0 or 값 > 설정["최댓값"]:
             버림["범위 밖"] += 1
