@@ -22,6 +22,13 @@ def test_sleep_intervals_include_overnight_duration():
     assert dropped == {"수치가 비어 있음": 0, "숫자가 아님": 0, "범위 밖": 0}
 
 
+def test_equal_sleep_interval_means_24_hours():
+    cleaned, dropped = main.정제([make_row("08:00~08:00")], SLEEP_SETTINGS)
+
+    assert cleaned == [("2026-03-03", "낮잠", 24)]
+    assert dropped == {"수치가 비어 있음": 0, "숫자가 아님": 0, "범위 밖": 0}
+
+
 def test_maximum_value_is_included():
     cleaned, dropped = main.정제([make_row("24")], SLEEP_SETTINGS)
 

@@ -1,13 +1,5 @@
 # -*- coding: utf-8 -*-
-"""기록 CSV 를 읽어 분류별로 묶어 보는 프로그램.
-
-실행
-    python3 main.py
-
-주의
-    이 코드는 어딘가 고장나 있습니다. 어디가 왜 고장났는지 찾는 것이
-    13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
-"""
+"""CSV 기록을 정제해 분류별 통계를 출력하거나 CSV로 내보내는 프로그램."""
 import argparse
 import csv
 from datetime import datetime

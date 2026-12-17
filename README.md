@@ -10,7 +10,11 @@
 
 ## How — 어떻게 쓰나
 
+저장소를 내려받고 프로젝트 폴더로 이동합니다.
+
 ```bash
+git clone https://github.com/Bobin3535/ai-final-project.git
+cd ai-final-project
 python3 main.py
 ```
 
@@ -44,7 +48,7 @@ python3 main.py --export sleep-summary.csv
 
 1. 시간이 비어 있는 행은 버립니다.
 2. 숫자 시간은 0 이상 24 이하일 때 유효합니다.
-3. `HH:MM~HH:MM` 형식은 경과시간으로 바꾸며, 종료가 시작보다 이르면 다음 날까지 계산합니다.
+3. `HH:MM~HH:MM` 형식은 경과시간으로 바꿉니다. 종료가 시작보다 이르거나 같으면 다음 날까지 계산하므로 같은 시각은 24시간입니다.
 
 ## When — 지금 어떤 상태인가
 
@@ -61,4 +65,4 @@ python3 main.py --export sleep-summary.csv
 python3 -m pytest -v
 ```
 
-테스트 6개. 시간 구간과 자정 넘김, 최댓값 경계, 잘못된 값, 원본 행 보존, 파일 오류, CSV 내보내기를 확인합니다. pytest가 없다면 `python3 -m pip install pytest`로 설치합니다.
+테스트 7개. 시간 구간과 자정 넘김, 같은 시각 구간, 최댓값 경계, 잘못된 값, 원본 행 보존, 파일 오류, CSV 내보내기를 확인합니다. pytest가 없다면 `python3 -m pip install pytest`로 설치합니다.
